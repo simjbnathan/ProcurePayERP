@@ -63,7 +63,7 @@ Current environment notes from Phase 1 validation:
 - .NET SDK detected: `10.0.101`
 - Node was upgraded with `nvm-windows` for Phase 3: `v22.22.2`.
 - npm detected after the Node upgrade: `10.9.7`.
-- `docker` was not found on PATH.
+- `docker` was not found on PATH during Phase 4 validation, so Compose runtime checks require Docker installation locally.
 - The folder is not currently initialized as a Git repository.
 
 ## Phase Status
@@ -80,7 +80,9 @@ Phase 2 adds the backend Clean Architecture project skeleton, a health endpoint,
 
 Phase 3 adds the React, TypeScript, and Vite frontend shell with routing, API client configuration, CORS support, and frontend smoke tests.
 
-No business modules are implemented in Phases 1 through 3.
+Phase 4 adds Docker Compose, API/frontend Dockerfiles, SQL Server container configuration, and the initial EF Core infrastructure.
+
+No business modules are implemented in Phases 1 through 4.
 
 ## Git Workflow
 
@@ -120,3 +122,16 @@ npm install
 npm run build
 npm test
 ```
+
+Docker Compose local environment:
+
+```powershell
+copy .env.example .env
+docker compose up --build
+```
+
+Expected local URLs:
+
+- Frontend: `http://localhost:5173`
+- API health: `http://localhost:5030/health`
+- SQL Server: `localhost,14333`
