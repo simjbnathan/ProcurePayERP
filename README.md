@@ -76,6 +76,17 @@ Phase 1 is complete when this repository has:
 
 No business modules are implemented in Phase 1.
 
+## Git Workflow
+
+Use a simple phase-based Git workflow for learning:
+
+- Keep `main` stable.
+- Create one short-lived branch per phase.
+- Commit each phase separately.
+- Run builds and tests before merging.
+
+See [docs/git-strategy.md](docs/git-strategy.md) for the project Git strategy.
+
 ## Validation Commands
 
 Use a repo-local .NET CLI home if the environment blocks writes to the default user profile:
