@@ -49,6 +49,8 @@ ProcurePayErp/
 - `ProcurePay.Api` contains HTTP endpoints, middleware, authentication, and dependency injection composition. It depends on `Application` and `Infrastructure`.
 - `procurepay-web` is the React frontend and communicates with the API over HTTP.
 
+The repository includes `NuGet.config` with inherited package sources cleared. Packages should restore from public `nuget.org` only; do not use private company feeds for this learning project.
+
 ## Local Prerequisites
 
 - .NET SDK 10.0.101 or later compatible SDK
@@ -74,7 +76,7 @@ Phase 1 is complete when this repository has:
 - Baseline `.editorconfig`
 - This README
 
-No business modules are implemented in Phase 1.
+Phase 2 adds the backend Clean Architecture project skeleton, a health endpoint, global exception middleware, and smoke tests. No business modules are implemented in Phase 1 or Phase 2.
 
 ## Git Workflow
 
@@ -96,6 +98,12 @@ $env:DOTNET_CLI_HOME = "$PWD\.dotnet_home"
 $env:DOTNET_SKIP_FIRST_TIME_EXPERIENCE = "1"
 dotnet restore .\ProcurePayErp.sln
 dotnet build .\ProcurePayErp.sln
+dotnet test .\ProcurePayErp.sln
 ```
 
-Because Phase 1 intentionally contains no projects yet, restore and build validate the solution file only. Backend projects will be added in Phase 2.
+Use `-m:1` if the local compiler process is canceled during parallel builds in constrained environments:
+
+```powershell
+dotnet build .\ProcurePayErp.sln -m:1
+dotnet test .\ProcurePayErp.sln -m:1
+```
