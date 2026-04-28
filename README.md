@@ -54,15 +54,15 @@ The repository includes `NuGet.config` with inherited package sources cleared. P
 ## Local Prerequisites
 
 - .NET SDK 10.0.101 or later compatible SDK
-- Node.js LTS for the future Vite frontend phase
-- npm
+- Node.js 22.22.2 for the Vite frontend phase
+- npm 10.9.7 or later
 - Docker Desktop or Docker Engine for the future local SQL Server and compose phase
 
 Current environment notes from Phase 1 validation:
 
 - .NET SDK detected: `10.0.101`
-- Node detected: `v12.22.12`; this is older than modern Vite requirements and should be upgraded before Phase 3.
-- `npm --version` failed in the current sandbox due to profile path access permissions.
+- Node was upgraded with `nvm-windows` for Phase 3: `v22.22.2`.
+- npm detected after the Node upgrade: `10.9.7`.
 - `docker` was not found on PATH.
 - The folder is not currently initialized as a Git repository.
 
@@ -76,7 +76,11 @@ Phase 1 is complete when this repository has:
 - Baseline `.editorconfig`
 - This README
 
-Phase 2 adds the backend Clean Architecture project skeleton, a health endpoint, global exception middleware, and smoke tests. No business modules are implemented in Phase 1 or Phase 2.
+Phase 2 adds the backend Clean Architecture project skeleton, a health endpoint, global exception middleware, and smoke tests.
+
+Phase 3 adds the React, TypeScript, and Vite frontend shell with routing, API client configuration, CORS support, and frontend smoke tests.
+
+No business modules are implemented in Phases 1 through 3.
 
 ## Git Workflow
 
@@ -106,4 +110,13 @@ Use `-m:1` if the local compiler process is canceled during parallel builds in c
 ```powershell
 dotnet build .\ProcurePayErp.sln -m:1
 dotnet test .\ProcurePayErp.sln -m:1
+```
+
+Frontend validation:
+
+```powershell
+cd .\src\frontend\procurepay-web
+npm install
+npm run build
+npm test
 ```

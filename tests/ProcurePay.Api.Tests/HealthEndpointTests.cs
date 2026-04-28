@@ -26,5 +26,19 @@ public sealed class HealthEndpointTests : IClassFixture<WebApplicationFactory<Pr
         Assert.Equal("Healthy", body.Status);
     }
 
+    [Fact]
+    public async Task GetHealth_WithFrontendOrigin_ReturnsCorsHeader()
+    {
+        using var client = _factory.CreateClient();
+        using var request = new HttpRequestMessage(HttpMethod.Get, "/health");
+        request.Headers.Add("Origin", "http://localhost:5173");
+
+        using var response = await client.SendAsync(request);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.True(response.Headers.TryGetValues("Access-Control-Allow-Origin", out var values));
+        Assert.Contains("http://localhost:5173", values);
+    }
+
     private sealed record HealthResponse(string Status);
 }
