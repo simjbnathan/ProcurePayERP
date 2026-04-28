@@ -1,0 +1,49 @@
+# Build outputs
+bin/
+obj/
+dist/
+build/
+out/
+coverage/
+TestResults/
+
+# .NET
+*.user
+*.suo
+*.rsuser
+*.userosscache
+*.sln.docstates
+artifacts/
+.dotnet_home/
+
+# Node / frontend
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.vite/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+secrets.json
+
+# IDEs and editors
+.vs/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker and local data
+docker-data/
+*.bak
+*.mdf
+*.ldf
