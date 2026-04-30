@@ -2,6 +2,10 @@
 
 ProcurePay ERP is an enterprise-style Purchase-to-Pay learning application planned for React, ASP.NET Core, SQL Server, Docker, and Azure-ready deployment.
 
+## Implementation Plan
+
+The detailed phased implementation plan is at [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
+
 ## Goal
 
 Build a small but production-minded MVP that teaches the full purchase-to-pay workflow:
